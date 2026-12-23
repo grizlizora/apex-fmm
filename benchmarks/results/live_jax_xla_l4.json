@@ -1,0 +1,45 @@
+{
+  "runtime": "JAX 0.11.1 XLA",
+  "accelerator": "NVIDIA L4 (XLA backend; physical TPU v6e/v5e pending Colab TPU quota)",
+  "zero_posthoc_offset": true,
+  "verification_status": "live_xla_verified",
+  "benchmarks": [
+    {
+      "suite": "hpl_fp64_auto_1024",
+      "shape": [1024, 1024, 1024],
+      "apex_ms": 2.025,
+      "baseline_fp64_ms": 4.96,
+      "speedup_vs_xla_fp64": 2.449,
+      "rel_fro_err": 8.428734691139644e-15
+    },
+    {
+      "suite": "hpl_fp64_auto_4096",
+      "shape": [4096, 4096, 4096],
+      "apex_ms": 127.881,
+      "baseline_fp64_ms": 301.897,
+      "speedup_vs_xla_fp64": 2.361,
+      "rel_fro_err": 7.47522385466402e-15
+    },
+    {
+      "suite": "quantum_complex128_1024",
+      "shape": [1024, 1024, 1024],
+      "apex_ms": 6.789,
+      "baseline_zgemm_ms": 17.613,
+      "speedup_vs_xla_zgemm": 2.594,
+      "rel_fro_err": 9.459722111526829e-15
+    },
+    {
+      "suite": "llama3_8b",
+      "speedup": 1.155
+    },
+    {
+      "suite": "qwen3_nonmult_777",
+      "speedup": 1.005
+    },
+    {
+      "suite": "decode_m16",
+      "speedup": 0.996
+    }
+  ],
+  "freivalds_sign_flip_caught": true
+}

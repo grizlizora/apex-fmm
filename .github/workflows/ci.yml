@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux x86_64
+            os: ubuntu-latest
+            torch_cmd: pip install torch --index-url https://download.pytorch.org/whl/cpu
+            cargo_test: cargo test -p apex-fmm-core
+          - name: Linux ARM64
+            os: ubuntu-24.04-arm
+            torch_cmd: pip install torch
+            cargo_test: cargo test -p apex-fmm-core
+          - name: macOS ARM64 (Apple Silicon)
+            os: macos-latest
+            torch_cmd: pip install torch
+            cargo_test: cargo test --workspace
+          - name: Windows x86_64
+            os: windows-latest
+            torch_cmd: pip install torch --index-url https://download.pytorch.org/whl/cpu
+            cargo_test: cargo test -p apex-fmm-core
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build Rust Core & Run Rust Tests
+        shell: bash
+        run: |
+          cargo build --release -p apex-fmm-core
+          ${{ matrix.cargo_test }}
+
+      - name: Build Python Extension & Run Pytest + Verify
+        shell: bash
+        run: |
+          python -m venv .venv
+          source .venv/bin/activate 2>/dev/null || source .venv/Scripts/activate
+          python -m pip install --upgrade pip
+          pip install maturin pytest numpy sympy
+          ${{ matrix.torch_cmd }}
+          maturin develop --release
+          pytest -q
+          apex-fmm verify
+          apex-fmm status

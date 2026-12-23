@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/apex-fmm-core",
+    "crates/apex-fmm-wgpu",
+    "crates/apex-fmm-py",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["APEX-FMM Authors"]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

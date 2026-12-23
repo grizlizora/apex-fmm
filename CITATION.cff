@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use APEX-FMM in research or production benchmarks, please cite it using the metadata below."
+title: "APEX-FMM: Practical Fast Matrix Multiplication (Ozaki-II INT8 Tensor Core FP64 Emulation & Exact Karstadt-Schwartz)"
+version: "0.1.0"
+date-released: "2026-12-23"
+license: MIT
+type: software
+repository-code: "https://github.com/grizlizora/apex-fmm"
+authors:
+  - name: "APEX-FMM Authors"
+abstract: >-
+  APEX-FMM is a zero-copy, in-process matrix-multiplication engine combining
+  Chinese Remainder Theorem (Ozaki-II) FP64/Complex128 emulation on INT8 Tensor Cores
+  and MXUs with exact Karstadt-Schwartz fast matrix multiplication, 3-strip dynamic
+  peeling, Blue-scaled L2 exponent clamping, and row-wise Higham-Freivalds verification.
+  On a live NVIDIA L4 (sm_89, CUDA 13.0), APEX-FMM achieves 13.069x speedup over
+  cuBLAS FP64 at 4096^3 (25.51 ms vs 333.39 ms, rel_fro_err = 2.15e-15) while
+  preserving 1.000x zero-regret parity on BF16 LLM workloads.
+keywords:
+  - fast-matrix-multiplication
+  - ozaki-scheme
+  - chinese-remainder-theorem
+  - fp64-emulation
+  - int8-tensor-cores
+  - karstadt-schwartz
+  - strassen-algorithm
+  - cublaslt
+  - cuda
+  - rust
+  - pytorch
+  - high-performance-computing

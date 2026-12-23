@@ -1,0 +1,24 @@
+{
+  "title": "APEX-FMM: Practical Fast Matrix Multiplication (Ozaki-II INT8 Tensor Core FP64 Emulation & Exact Karstadt-Schwartz)",
+  "upload_type": "software",
+  "description": "Zero-copy, in-process matrix-multiplication engine in Rust, Python, CUDA/HIP, Triton, JAX/XLA, and wgpu. Combines Chinese Remainder Theorem (Ozaki-II) FP64 and Complex128 emulation on INT8 Tensor Cores/MXUs with exact Karstadt-Schwartz fast matrix multiplication, 3-strip dynamic peeling, Blue-scaled L2 exponent clamping, and Higham-Freivalds verification. Verified on live NVIDIA L4 (13.069x vs cuBLAS FP64 at 4096^3, rel_fro_err = 2.15e-15; 5.58x vs cuBLAS ZGEMM; 1.000x zero-regret on BF16 LLM workloads) and locally on CPU via 3.47M exhaustive Barrett checks, SymPy symbolic proofs, 6 Higham/NIST pathological matrices against a 50-digit Decimal oracle, NIST Matrix Market .mtx, and 24-case Netlib CBLAS Level-3 conformance.",
+  "creators": [
+    {
+      "name": "APEX-FMM Authors"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "fast matrix multiplication",
+    "Ozaki-II",
+    "Chinese Remainder Theorem",
+    "FP64 emulation",
+    "INT8 Tensor Cores",
+    "Karstadt-Schwartz",
+    "CUDA",
+    "Rust",
+    "PyTorch",
+    "JAX",
+    "HPC"
+  ]
+}

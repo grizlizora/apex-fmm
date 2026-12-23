@@ -1,0 +1,12 @@
+[package]
+name = "apex-fmm-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "apex_fmm_core"
+crate-type = ["rlib", "cdylib", "staticlib"]
+
+[dependencies]
+rayon = "1.10"

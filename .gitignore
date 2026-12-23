@@ -1,0 +1,30 @@
+# Build artifacts
+target/
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+*.so
+*.dylib
+*.dll
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+node_modules/
+
+# Secrets & local env (K4: zero plaintext secrets or OAuth tokens)
+.env
+.env.*
+*.pem
+*.key
+*oauth*.json
+*credentials*.json
+*token*.json
+
+# Local benchmark logs & scratch
+.DS_Store
+benchmark_logs/*.tmp
+benchmarks/results/tier0_*.json

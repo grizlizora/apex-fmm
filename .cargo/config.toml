@@ -1,0 +1,6 @@
+# PyO3 cdylib extension-module linking for `cargo test --workspace` on macOS (`D8`).
+[target.aarch64-apple-darwin]
+rustflags = ["-C", "link-arg=-undefined", "-C", "link-arg=dynamic_lookup"]
+
+[target.x86_64-apple-darwin]
+rustflags = ["-C", "link-arg=-undefined", "-C", "link-arg=dynamic_lookup"]

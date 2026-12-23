@@ -1,0 +1,33 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "apex-fmm"
+version = "0.1.0"
+description = "Practical Fast Matrix Multiplication (w -> 2) on Real GPUs: Ozaki-KS-Wrap & Exact KS-Strassen"
+license = { text = "MIT" }
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "numpy>=1.26",
+    "torch>=2.4",
+    "sympy>=1.13",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "maturin>=1.7",
+]
+
+[project.scripts]
+apex-fmm = "apex_fmm.cli:main"
+
+[tool.maturin]
+manifest-path = "crates/apex-fmm-py/Cargo.toml"
+python-source = "python"
+module-name = "apex_fmm._apex_fmm_rs"
+features = ["pyo3/extension-module"]
+include = [
+    { path = "gpu_kernels/**/*", format = ["sdist", "wheel"] },
+]

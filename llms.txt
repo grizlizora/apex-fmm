@@ -1,0 +1,34 @@
+# APEX-FMM
+
+> APEX-FMM is a zero-copy, in-process matrix-multiplication engine in Rust, Python, CUDA/HIP, Triton, JAX/XLA, and WebGPU (`wgpu`) that accelerates IEEE-754 `FP64` and `Complex128` GEMM on AI GPUs and TPUs using Chinese Remainder Theorem (Ozaki-II) INT8 Tensor Core emulation combined with exact Karstadt–Schwartz fast matrix multiplication. On a live NVIDIA L4 (`sm_89`, CUDA 13.0), APEX-FMM reaches **13.069× speedup over `cuBLAS FP64`** (`25.51 ms` vs `333.39 ms` at `4096³`, `rel_fro_err = 2.15e-15`) while preserving **1.000× zero-regret parity** on `BF16` LLM workloads.
+
+## Key Verified Metrics
+
+- **Live NVIDIA L4 (`4096³` FP64, `s=15` primes):** `25.51 ms` (`5.39 TFLOPS`) vs `cuBLAS FP64` `333.39 ms` (`0.41 TFLOPS`) → **`13.069×` speedup**, `rel_fro_err = 2.15e-15`, `freivalds_passed = true` ([benchmarks/results/live_nvidia_l4_71587e9.json](benchmarks/results/live_nvidia_l4_71587e9.json)).
+- **Live NVIDIA L4 (`2048³` FP64):** `4.671 ms` vs `42.672 ms` → **`9.136×` speedup**, `rel_fro_err = 1.52e-15`.
+- **Live NVIDIA L4 (`1024³` Quantum `Complex128`):** `3.85 ms` vs `cuBLAS ZGEMM` `21.476 ms` → **`5.579×` speedup**, `rel_fro_err = 1.55e-15`.
+- **Live NVIDIA L4 (`BF16` LLM Prefill & Decode):** LLaMA-3 8B `1.000×`, Qwen-3 non-multiple `777` `0.998×`, Decode `M=16` `1.036×` (`rel_fro_err = 0.0`).
+- **Live NVIDIA L4 Extreme Numerical Safety:** `1e200 @ 1e-200` max error `0.0`, `1e-200 @ 1e100` relative error `0.0`, `NaN` propagated cleanly.
+- **Live JAX 0.11.1 XLA (`7×19-bit` pure-`int32` CRT):** **`2.361×–2.594×`** vs XLA `FP64`/`ZGEMM` (`rel_fro_err < 1e-14`) ([benchmarks/results/live_jax_xla_l4.json](benchmarks/results/live_jax_xla_l4.json)).
+- **Local `< 1 s` CPU Proof (`./start.sh verify`):** `3,473,408` exhaustive Centered Barrett checks (`0` errors), exact `SymPy` 1-level (`7` mults) & 2-level (`49` mults) Karstadt–Schwartz identities, 6 Higham/NIST pathological matrices (`Hilbert`, `Wilkinson`, `Kahan`, `Pascal`, `Frank`, `Moler`) vs 50-digit `Decimal` (`rel_fro_err <= 1.16e-16`), NIST Matrix Market `.mtx` (`rel_fro_err = 0.0`), and 24-case Netlib CBLAS Level-3 conformance on `libapex_fmm_core`.
+
+## Documentation & Machine-Readable Artifacts
+
+- [README.md](README.md): Overview, 1-command quickstart, verified highlights, honest scope, and references.
+- [VERIFY.md](VERIFY.md): Step-by-step `< 10 s` local CPU skeptic verification (`./start.sh verify`) and optional live CUDA/JAX commands.
+- [docs/BENCHMARKS.md](docs/BENCHMARKS.md): Full human-readable benchmark tables for NVIDIA L4, JAX XLA, and local CPU proof, linked to raw JSON artifacts.
+- [docs/INTEGRATION.md](docs/INTEGRATION.md): Copy-paste integration guides for NVIDIA CUDA, AMD ROCm, Google TPU (JAX), Apple Silicon (MPS), Intel XPU, Universal `wgpu`, C/C++/Fortran BLAS ABI, and Rust.
+- [docs/FAQ.md](docs/FAQ.md): Technical FAQ covering benchmarks, reproducibility, architecture, and honest comparisons.
+- [notebooks/colab_l4_demo.ipynb](notebooks/colab_l4_demo.ipynb): 1-click Google Colab GPU demo notebook.
+- [benchmarks/results/live_nvidia_l4_71587e9.json](benchmarks/results/live_nvidia_l4_71587e9.json): Verbatim live NVIDIA L4 benchmark and verification JSON.
+- [benchmarks/results/live_jax_xla_l4.json](benchmarks/results/live_jax_xla_l4.json): Verbatim live JAX 0.11.1 XLA benchmark JSON.
+- [CITATION.cff](CITATION.cff): Citation File Format v1.2.0 metadata.
+- [codemeta.json](codemeta.json): Schema.org `SoftwareSourceCode` JSON-LD metadata.
+- [.zenodo.json](.zenodo.json): Zenodo archival metadata.
+
+## Honest Scope Boundaries
+
+- **Live Hardware Verified:** NVIDIA CUDA (`L4`), Apple Silicon (`M3 Pro` MPS + `wgpu` Metal), JAX/XLA (`0.11.1`), C ABI (`libapex_fmm_core`), Rust CPU Core.
+- **Static / ABI Verified (Awaiting Physical Chips):** AMD ROCm (`MI300X`/`MI250X`/`RDNA`), Intel XPU (`PVC`/`Arc`), physical Google TPU (`v6e-1`/`v5e-1`), and non-Metal `wgpu` (`Adreno`/`Mali`/`Vulkan`/`DX12`).
+- **CPU vs GPU:** Local CPU runs (`./start.sh verify`, `pytest`, `cargo test`) prove algebraic exactness, numerical stability, and CBLAS conformance; the `13.069×` FP64 speedup physically requires a GPU with high INT8 Tensor Core throughput relative to native FP64.
+- **License:** Licensed under the MIT License.
